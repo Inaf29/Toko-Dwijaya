@@ -1,9 +1,9 @@
 /* ==========================================================================
-   DwiJaya Storefront Logic (Vanilla ES6+)
-   - Real-time JSON fetch (cache-busted)
+   DwiJaya Storefront Logic (Vanilla ES6+ + Supabase Realtime DB)
+   - Parallel Supabase Fetch (Store, Banners, Categories, Products)
    - Instant Search, Category & Promo Filtering
    - LocalStorage Cart & Wishlist
-   - WhatsApp Order Formatter
+   - Supabase Order Logging + WhatsApp Order Formatter
    ========================================================================== */
 
 const STORAGE_CART_KEY = 'dwijaya_cart_v1';
@@ -28,7 +28,7 @@ let appData = {
 };
 
 let state = {
-  selectedCategories: [], // [] berarti semua kategori
+  selectedCategories: [],
   onlyPromo: false,
   searchQuery: '',
   sortBy: 'default',
@@ -87,19 +87,84 @@ function getFallbackSvgDataUri(label) {
 }
 
 /* ==========================================================================
-   Fetch Real-Time Database JSON
+   Fetch Database dari Supabase (dengan fallback ke JSON lokal jika offline)
    ========================================================================== */
 async function initStore() {
   try {
-    const response = await fetch('./data/products.json?t=' + Date.now(), {
-      cache: 'no-store'
-    });
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const json = await response.json();
-    appData = { ...appData, ...json };
+    if (!window.sb) throw new Error('Supabase client (window.sb) belum dimuat.');
+
+    const [storeRes, bannersRes, categoriesRes, productsRes] = await Promise.all([
+      window.sb.from('pengaturan_toko').select('*').eq('id', 1).maybeSingle(),
+      window.sb.from('hero_banners').select('*').eq('aktif', true).order('urutan', { ascending: true }),
+      window.sb.from('kategori').select('*').order('urutan', { ascending: true }),
+      window.sb.from('produk').select('*').order('created_at', { ascending: false })
+    ]);
+
+    if (storeRes.error) throw storeRes.error;
+    if (bannersRes.error) throw bannersRes.error;
+    if (categoriesRes.error) throw categoriesRes.error;
+    if (productsRes.error) throw productsRes.error;
+
+    if (storeRes.data) {
+      const s = storeRes.data;
+      appData.store = {
+        name: s.name || appData.store.name,
+        whatsapp: s.whatsapp || appData.store.whatsapp,
+        whatsappDisplay: s.whatsapp_display || appData.store.whatsappDisplay,
+        hours: s.hours || appData.store.hours,
+        deliveryInfo: s.delivery_info || appData.store.deliveryInfo,
+        address: s.address || appData.store.address,
+        promoBannerTitle: s.promo_banner_title || appData.store.promoBannerTitle,
+        promoBannerSubtitle: s.promo_banner_subtitle || appData.store.promoBannerSubtitle,
+        promoBannerCategory: s.promo_banner_category || appData.store.promoBannerCategory,
+        promoCountdownHours: Number(s.promo_countdown_hours) || 8
+      };
+    }
+
+    if (bannersRes.data && bannersRes.data.length > 0) {
+      appData.banners = bannersRes.data.map((b) => ({
+        id: b.id,
+        badge: b.badge,
+        title: b.title,
+        subtitle: b.subtitle,
+        buttonText: b.button_text || 'BELANJA SEKARANG',
+        targetCategory: b.target_category || 'ALL'
+      }));
+    }
+
+    if (categoriesRes.data) {
+      appData.categories = categoriesRes.data.map((c) => ({
+        id: c.id,
+        name: c.name,
+        icon: c.icon || 'package'
+      }));
+    }
+
+    if (productsRes.data) {
+      appData.products = productsRes.data.map((p) => ({
+        id: String(p.id),
+        name: p.name,
+        category: p.category,
+        price: Number(p.price) || 0,
+        originalPrice: p.original_price ? Number(p.original_price) : null,
+        unit: p.unit || '',
+        stock: p.stock || 'tersedia',
+        rating: Number(p.rating) || 4.9,
+        isTopSaver: Boolean(p.is_top_saver),
+        image: p.image || ''
+      }));
+    }
   } catch (error) {
-    console.error('Gagal memuat ./data/products.json:', error);
-    showToast('Mode offline: pastikan membuka via web server / GitHub Pages.');
+    console.warn('Gagal memuat dari Supabase, mencoba fallback lokal:', error);
+    try {
+      const response = await fetch('./data/products.json?t=' + Date.now(), { cache: 'no-store' });
+      if (response.ok) {
+        const json = await response.json();
+        appData = { ...appData, ...json };
+      }
+    } catch {
+      showToast('Gagal memuat data toko. Periksa koneksi internet Anda.');
+    }
   }
 
   applyStoreMetadata();
@@ -325,7 +390,6 @@ function renderCatalog() {
     );
   }
 
-  // Sorting
   if (state.sortBy === 'price-asc') {
     list.sort((a, b) => a.price - b.price);
   } else if (state.sortBy === 'price-desc') {
@@ -340,7 +404,6 @@ function renderCatalog() {
 
   countLabel.textContent = `(${list.length} produk)`;
 
-  // Active Filter Chips
   const chips = [];
   if (state.selectedCategories.length > 0) {
     chips.push(`Kategori: ${state.selectedCategories.join(', ')}`);
@@ -521,7 +584,6 @@ function updateCartUI() {
   let totalItems = 0;
   let subtotal = 0;
 
-  // Sinkronkan item keranjang dengan harga terbaru dari products.json
   const validItems = [];
   state.cart.forEach((cartEntry) => {
     const product = appData.products.find((p) => p.id === cartEntry.id);
@@ -575,9 +637,9 @@ function updateCartUI() {
 }
 
 /* ==========================================================================
-   WhatsApp Checkout Formatter
+   WhatsApp Checkout Formatter + Simpan Riwayat ke Supabase
    ========================================================================== */
-function handleWhatsappCheckout() {
+async function handleWhatsappCheckout() {
   if (state.cart.length === 0) {
     showToast('Keranjang masih kosong. Tambahkan produk terlebih dahulu.');
     return;
@@ -597,6 +659,7 @@ function handleWhatsappCheckout() {
 
   let subtotal = 0;
   const lines = [];
+  const orderItemsPayload = [];
 
   state.cart.forEach((entry, index) => {
     const product = appData.products.find((p) => p.id === entry.id);
@@ -606,7 +669,31 @@ function handleWhatsappCheckout() {
     lines.push(
       `${index + 1}. *${product.name}* (${product.unit || 'pcs'})\n   ${entry.qty} x ${formatRupiah(product.price)} = *${formatRupiah(itemTotal)}*`
     );
+    orderItemsPayload.push({
+      id: product.id,
+      name: product.name,
+      unit: product.unit || 'pcs',
+      qty: entry.qty,
+      price: product.price,
+      subtotal: itemTotal
+    });
   });
+
+  // Catat pesanan ke tabel Supabase (non-blocking jika gagal)
+  if (window.sb && orderItemsPayload.length > 0) {
+    try {
+      await window.sb.from('pesanan').insert([{
+        nama_pemesan: custName,
+        alamat: custAddress,
+        metode_pembayaran: custPayment,
+        catatan: custNotes || null,
+        items: orderItemsPayload,
+        total: subtotal
+      }]);
+    } catch (err) {
+      console.warn('Gagal mencatat pesanan ke Supabase:', err);
+    }
+  }
 
   const message = [
     `Halo *Toko Sembako ${appData.store.name || 'DwiJaya'}*, saya ingin memesan sembako berikut:`,
@@ -635,7 +722,6 @@ function handleWhatsappCheckout() {
    Event Listeners
    ========================================================================== */
 function bindEvents() {
-  // Delegasi klik untuk tombol Add to Cart & Wishlist di seluruh halaman
   document.addEventListener('click', (e) => {
     const addBtn = e.target.closest('[data-add-id]');
     if (addBtn) {
@@ -649,7 +735,6 @@ function bindEvents() {
       return;
     }
 
-    // Tutup dropdown kategori jika klik di luar
     const dropdown = document.getElementById('categoryDropdownMenu');
     const toggleBtn = document.getElementById('btnAllCategories');
     if (dropdown && !dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
@@ -657,12 +742,10 @@ function bindEvents() {
     }
   });
 
-  // Dropdown Semua Kategori
   document.getElementById('btnAllCategories').addEventListener('click', () => {
     document.getElementById('categoryDropdownMenu').classList.toggle('open');
   });
 
-  // Pencarian real-time
   const searchInput = document.getElementById('searchInput');
   const clearSearchBtn = document.getElementById('clearSearchBtn');
 
@@ -680,13 +763,11 @@ function bindEvents() {
     searchInput.focus();
   });
 
-  // Sorting
   document.getElementById('sortSelect').addEventListener('change', (e) => {
     state.sortBy = e.target.value;
     renderCatalog();
   });
 
-  // Hero Slider controls
   document.getElementById('heroPrevBtn').addEventListener('click', () => {
     const len = appData.banners.length || 1;
     state.currentBannerIdx = (state.currentBannerIdx - 1 + len) % len;
@@ -708,23 +789,19 @@ function bindEvents() {
     }
   });
 
-  // Lihat Semua Promo
   document.getElementById('btnViewAllPromo').addEventListener('click', () => {
     selectCategoryFilter([], true, true);
   });
 
-  // Mid Promo Banner
   document.getElementById('btnMidBannerPromo').addEventListener('click', () => {
     const targetCat = appData.store.promoBannerCategory || 'Sabun & Deterjen';
     selectCategoryFilter([targetCat], false, true);
   });
 
-  // Reset Kategori
   document.getElementById('btnResetCategory').addEventListener('click', () => {
     selectCategoryFilter([], false, true);
   });
 
-  // 3 Pastel Cards
   document.querySelectorAll('.pastel-card').forEach((card) => {
     card.addEventListener('click', () => {
       const group = card.dataset.filterGroup;
@@ -738,24 +815,35 @@ function bindEvents() {
     });
   });
 
-  // Footer Category Links
   document.querySelectorAll('[data-footer-cat]').forEach((btn) => {
     btn.addEventListener('click', () => {
       selectCategoryFilter([btn.dataset.footerCat], false, true);
     });
   });
 
-  // Subscribe Promo Form
-  document.getElementById('promoSubscribeForm').addEventListener('submit', (e) => {
+  // Subscribe Promo Form -> Simpan ke tabel pelanggan_promo Supabase
+  document.getElementById('promoSubscribeForm').addEventListener('submit', async (e) => {
     e.preventDefault();
     const input = document.getElementById('promoContactInput');
-    if (input.value.trim()) {
-      showToast('Terima kasih! Nomor/Email Anda terdaftar untuk info promo DwiJaya.');
-      input.value = '';
+    const kontak = input.value.trim();
+    if (!kontak) return;
+
+    if (window.sb) {
+      const { error } = await window.sb
+        .from('pelanggan_promo')
+        .upsert([{ kontak }], { onConflict: 'kontak' });
+
+      if (error) {
+        console.error('Gagal daftar promo:', error);
+        showToast('Gagal mendaftar promo. Coba beberapa saat lagi.');
+        return;
+      }
     }
+
+    showToast('Terima kasih! Nomor/Email Anda terdaftar untuk info promo DwiJaya.');
+    input.value = '';
   });
 
-  // Cart Drawer Toggle
   const cartDrawer = document.getElementById('cartDrawer');
   const cartBackdrop = document.getElementById('cartBackdrop');
 
@@ -773,7 +861,6 @@ function bindEvents() {
   document.getElementById('closeCartBtn').addEventListener('click', closeCart);
   cartBackdrop.addEventListener('click', closeCart);
 
-  // Checkout WhatsApp
   document.getElementById('btnWhatsappCheckout').addEventListener('click', handleWhatsappCheckout);
 }
 
