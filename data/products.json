@@ -1,0 +1,253 @@
+{
+  "store": {
+    "name": "DwiJaya",
+    "tagline": "Toko Sembako Lengkap & Harga Hemat",
+    "whatsapp": "6281332041231",
+    "whatsappDisplay": "+62 813-3204-1231",
+    "hours": "Buka Setiap Hari 07.00 – 21.00 WIB",
+    "deliveryInfo": "Gratis ongkir area sekitar Toko DwiJaya & sekitarnya",
+    "address": "Jl. Raya Pasar Lama No. 45, Kec. Sukamaju",
+    "promoBannerTitle": "PERLENGKAPAN RUMAH TANGGA",
+    "promoBannerSubtitle": "Sabun, Deterjen & Kebersihan Diskon s/d 30%",
+    "promoBannerCategory": "Sabun & Deterjen",
+    "promoCountdownHours": 8
+  },
+  "banners": [
+    {
+      "id": "banner-1",
+      "badge": "KEBUTUHAN POKOK LENGKAP",
+      "title": "Belanja Sembako Harian Lengkap & Harga Hemat",
+      "subtitle": "Pesan beras, minyak goreng, gula, telur, hingga kebutuhan dapur langsung dari rumah. Diantar cepat & bisa bayar di tempat (COD).",
+      "buttonText": "BELANJA SEKARANG",
+      "targetCategory": "ALL"
+    },
+    {
+      "id": "banner-2",
+      "badge": "STOK DAPUR TERJAGA",
+      "title": "Paket Hemat Bulanan & Kebutuhan Masak Segar",
+      "subtitle": "Tersedia pembelian eceran maupun dus-dusan untuk kebutuhan rumah tangga dan warung Anda dengan harga bersahabat.",
+      "buttonText": "LIHAT PROMO",
+      "targetCategory": "PROMO"
+    }
+  ],
+  "categories": [
+    { "id": "beras-tepung", "name": "Beras & Tepung", "icon": "wheat" },
+    { "id": "minyak-mentega", "name": "Minyak & Mentega", "icon": "droplets" },
+    { "id": "gula-kopi-teh", "name": "Gula, Kopi & Teh", "icon": "coffee" },
+    { "id": "telur-susu", "name": "Telur & Susu", "icon": "egg" },
+    { "id": "mie-instan", "name": "Mie & Makanan Instan", "icon": "soup" },
+    { "id": "bumbu-kecap", "name": "Bumbu Dapur & Kecap", "icon": "flame" },
+    { "id": "sabun-deterjen", "name": "Sabun & Deterjen", "icon": "sparkles" },
+    { "id": "perawatan-tubuh", "name": "Perawatan Tubuh", "icon": "heart-handshake" },
+    { "id": "kebutuhan-bayi", "name": "Kebutuhan Bayi", "icon": "baby" },
+    { "id": "minuman-kemasan", "name": "Minuman Kemasan", "icon": "cup-soda" },
+    { "id": "snack-biskuit", "name": "Snack & Biskuit", "icon": "cookie" },
+    { "id": "gas-galon", "name": "Gas LPG & Air Galon", "icon": "cylinder" }
+  ],
+  "products": [
+    {
+      "id": "prod-01",
+      "name": "Minyak Goreng Bimoli Pouch 2L",
+      "category": "Minyak & Mentega",
+      "unit": "Pouch 2 Liter",
+      "price": 34500,
+      "originalPrice": 38000,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//93/MTA-50605552/bimoli_bimoli-minyak-goreng-pouch--2000-ml-_full04.jpg"
+    },
+    {
+      "id": "prod-02",
+      "name": "Indomie Goreng Original 1 Dus",
+      "category": "Mie & Makanan Instan",
+      "unit": "1 Dus (40 Bungkus)",
+      "price": 114000,
+      "originalPrice": 120000,
+      "rating": 5.0,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-28498563/indomie_indomie_goreng_mie_instan_85_g_-40_pcs-_1_karton-_full06_jziqy0zu.jpeg"
+    },
+    {
+      "id": "prod-03",
+      "name": "Deterjen Cair Rinso Anti Noda 750ml",
+      "category": "Sabun & Deterjen",
+      "unit": "Pouch 750ml",
+      "price": 19500,
+      "originalPrice": 23000,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://www.rinso.com/images/h0nadbhvm6m4/6B6w9aj544VVqQJta5Uanz/bad5db5deb4768dd490d377e5ba6da3b/TGlxdWlkX2NsYXNzaWNfZnJlc2gucG5n/1080w-1080h/rinso-anti-noda-deterjen-cair-classic-fresh-packshot.jpg"
+    },
+    {
+      "id": "prod-04",
+      "name": "Sabun Mandi Lifebuoy Total 10 400ml",
+      "category": "Perawatan Tubuh",
+      "unit": "Refill 400ml",
+      "price": 18900,
+      "originalPrice": 22500,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://assets.unileversolutions.com/v1/142232560.png"
+    },
+    {
+      "id": "prod-05",
+      "name": "Biskuit Roma Kelapa 300g",
+      "category": "Snack & Biskuit",
+      "unit": "Bungkus 300g",
+      "price": 10500,
+      "originalPrice": 12500,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-84033178/roma_roma_kelapa_-_biskuit_roma_kelapa_300_gram_full01_c08fec24.jpg"
+    },
+    {
+      "id": "prod-06",
+      "name": "Popok Bayi Sweety Silver Pants M32",
+      "category": "Kebutuhan Bayi",
+      "unit": "1 Pack (32 Pcs)",
+      "price": 52000,
+      "originalPrice": 59000,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": true,
+      "image": "https://image.astronauts.cloud/product-images/2026/7/sweetym32new618833c_59b41aea-cc73-4726-82a2-bdc4339c1ffc_900x900.jpg"
+    },
+    {
+      "id": "prod-07",
+      "name": "Beras Ramos Setra Wangi 5kg",
+      "category": "Beras & Tepung",
+      "unit": "Karung 5kg",
+      "price": 74500,
+      "originalPrice": null,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://down-id.img.susercontent.com/file/id-11134207-7r98p-llvq0ycijhunc4"
+    },
+    {
+      "id": "prod-08",
+      "name": "Gula Pasir Kristal Putih Gulaku 1kg",
+      "category": "Gula, Kopi & Teh",
+      "unit": "Bungkus 1kg",
+      "price": 17500,
+      "originalPrice": null,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/MTA-21846462/gulaku_gulaku_gula_premium_1kg_pak_full01_fyai2vou.jpg"
+    },
+    {
+      "id": "prod-09",
+      "name": "Telur Ayam Negeri Segar 1kg",
+      "category": "Telur & Susu",
+      "unit": "1 Kilogram",
+      "price": 28000,
+      "originalPrice": null,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/101/MTA-182203993/no_brand_telur_ayam_negeri_1_kg_i_segar-_berkualitas-_harga_ekonomis_i_best_packaging_full01_livj4fgu.jpg"
+    },
+    {
+      "id": "prod-10",
+      "name": "Kecap Manis Bango Refill 520ml",
+      "category": "Bumbu Dapur & Kecap",
+      "unit": "Pouch 520ml",
+      "price": 22500,
+      "originalPrice": null,
+      "rating": 5.0,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://assets.unileversolutions.com/v1/60490408.png"
+    },
+    {
+      "id": "prod-11",
+      "name": "Kopi Kapal Api Special Mix 1 Renteng",
+      "category": "Gula, Kopi & Teh",
+      "unit": "1 Renteng (10 Sachet)",
+      "price": 15000,
+      "originalPrice": null,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/97/MTA-131953192/kapal-api_kopi-kapal-api-special-mix-24gr-10-sachet-1-renteng-isi-10_full01.jpg"
+    },
+    {
+      "id": "prod-12",
+      "name": "Tepung Terigu Segitiga Biru 1kg",
+      "category": "Beras & Tepung",
+      "unit": "Bungkus 1kg",
+      "price": 13000,
+      "originalPrice": null,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://down-id.img.susercontent.com/file/4eb33664488f71d12202f7b5a5fc1588"
+    },
+    {
+      "id": "prod-13",
+      "name": "Susu Kental Manis Frisian Flag 370g",
+      "category": "Telur & Susu",
+      "unit": "Kaleng 370g",
+      "price": 12500,
+      "originalPrice": null,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//96/MTA-3981723/frisian_flag_frisian_flag_skm_krimer_370_gr_klg_susu_kental_man_full02.jpg"
+    },
+    {
+      "id": "prod-14",
+      "name": "Sabun Cuci Piring Sunlight Jeruk Nipis 650ml",
+      "category": "Sabun & Deterjen",
+      "unit": "Pouch 650ml",
+      "price": 13500,
+      "originalPrice": null,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/98/MTA-184323490/sunlight_sunlight_jeruk_nipis-sabun_cuci_piring-650ml-910ml_full01_6c6de6cb.webp"
+    },
+    {
+      "id": "prod-15",
+      "name": "Teh Celup SariWangi Kotak Isi 25",
+      "category": "Gula, Kopi & Teh",
+      "unit": "Kotak (25 Kantong)",
+      "price": 7500,
+      "originalPrice": null,
+      "rating": 4.9,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/103/MTA-133374775/brd-44261_sariwangi-teh-hitam-asli-isi-25-kantong-teh-sariwangi-teh-celup_full01-b8518b7b.jpg"
+    },
+    {
+      "id": "prod-16",
+      "name": "Teh Pucuk Harum 350ml (1 Pack)",
+      "category": "Minuman Kemasan",
+      "unit": "1 Pack (6 Botol)",
+      "price": 18000,
+      "originalPrice": null,
+      "rating": 4.8,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//86/MTA-3421184/teh-pucuk_teh-pucuk-harum-jasmine-350-ml_full02.jpg"
+    },
+    {
+      "id": "prod-17",
+      "name": "Air Mineral Aqua Galon 19L (Isi Ulang)",
+      "category": "Gas LPG & Air Galon",
+      "unit": "Galon 19 Liter",
+      "price": 21000,
+      "originalPrice": null,
+      "rating": 5.0,
+      "stock": "tersedia",
+      "isTopSaver": false,
+      "image": "https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//96/MTA-37028605/aqua_aqua-galon-19-l_full01.jpg"
+    }
+  ]
+}

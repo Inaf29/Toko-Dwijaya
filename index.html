@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DwiJaya — Toko Sembako Harian Lengkap & Harga Hemat</title>
+  <meta name="description" content="Belanja kebutuhan sembako harian lengkap, harga hemat, stok terjamin, dan pesan mudah via WhatsApp di Toko DwiJaya." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <!-- 1. Top Utility Bar -->
+  <div class="top-bar">
+    <div class="container top-bar-inner">
+      <div class="top-bar-item">
+        <i data-lucide="truck"></i>
+        <span id="topDeliveryInfo">Gratis ongkir area sekitar Toko DwiJaya & sekitarnya</span>
+      </div>
+      <div class="top-bar-right">
+        <a href="https://wa.me/6281332041231" target="_blank" rel="noopener" class="top-bar-item" id="topWaLink">
+          <i data-lucide="phone-call"></i>
+          <span id="topWaDisplay">WA: +62 813-3204-1231</span>
+        </a>
+        <div class="top-bar-item">
+          <i data-lucide="clock"></i>
+          <span id="topHours">Buka Setiap Hari 07.00 – 21.00 WIB</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Main Sticky Header -->
+  <header class="main-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html" class="brand-logo" aria-label="Beranda DwiJaya">
+          <div class="brand-icon">
+            <i data-lucide="shopping-basket"></i>
+          </div>
+          <div>Dwi<span>Jaya</span></div>
+        </a>
+
+        <div class="category-dropdown-wrap">
+          <button type="button" class="btn-all-categories" id="btnAllCategories" aria-expanded="false">
+            <i data-lucide="layout-grid" style="width:17px;height:17px;color:var(--primary)"></i>
+            <span>Semua Kategori</span>
+            <i data-lucide="chevron-down" style="width:15px;height:15px"></i>
+          </button>
+          <div class="category-dropdown-menu" id="categoryDropdownMenu"></div>
+        </div>
+      </div>
+
+      <div class="header-search">
+        <i data-lucide="search" class="search-icon"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Cari beras, minyak goreng, gula, mie instan..."
+          autocomplete="off"
+        />
+        <button type="button" class="clear-search-btn" id="clearSearchBtn" aria-label="Hapus pencarian">
+          <i data-lucide="x" style="width:14px;height:14px"></i>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a href="admin.html" class="btn-admin-link" title="Panel Admin Toko">
+          <i data-lucide="settings" style="width:15px;height:15px"></i>
+          <span>Admin</span>
+        </a>
+        <button type="button" class="btn-cart-trigger" id="openCartBtn" aria-label="Buka Keranjang Belanja">
+          <i data-lucide="shopping-cart" style="width:18px;height:18px"></i>
+          <span>Keranjang</span>
+          <span class="cart-badge tabular" id="headerCartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. Hero Banner Carousel -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-card" id="heroCard">
+          <div>
+            <span class="hero-badge" id="heroBadge">KEBUTUHAN POKOK LENGKAP</span>
+            <h1 class="hero-title" id="heroTitle">Belanja Sembako Harian Lengkap & Harga Hemat</h1>
+            <p class="hero-subtitle" id="heroSubtitle">
+              Pesan beras, minyak goreng, gula, telur, hingga kebutuhan dapur langsung dari rumah. Diantar cepat & bisa bayar di tempat (COD).
+            </p>
+            <button type="button" class="btn-primary" id="heroCtaBtn">
+              <span id="heroBtnText">BELANJA SEKARANG</span>
+              <i data-lucide="arrow-right" style="width:17px;height:17px"></i>
+            </button>
+          </div>
+
+          <div class="hero-illustration" aria-hidden="true">
+            <!-- Ilustrasi Vektor Sembako Ringan (Tanpa Dependensi Eksternal) -->
+            <svg viewBox="0 0 380 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="205" cy="145" r="115" fill="#E8F5E9" />
+              <circle cx="275" cy="80" r="36" fill="#FEF9E7" />
+              <!-- Karung Beras -->
+              <rect x="68" y="88" width="96" height="132" rx="18" fill="#FFFFFF" stroke="#459E63" stroke-width="3"/>
+              <path d="M84 88C84 74 148 74 148 88" stroke="#459E63" stroke-width="3"/>
+              <rect x="84" y="116" width="64" height="36" rx="8" fill="#E8F5E9"/>
+              <text x="116" y="139" text-anchor="middle" fill="#2E7D32" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="13">BERAS 5KG</text>
+              <circle cx="116" cy="180" r="14" fill="#FEF3C7"/>
+              <!-- Botol Minyak Goreng -->
+              <rect x="180" y="102" width="66" height="118" rx="14" fill="#FDE68A" stroke="#D97706" stroke-width="2.5"/>
+              <rect x="198" y="82" width="30" height="20" rx="5" fill="#F59E0B"/>
+              <rect x="190" y="134" width="46" height="44" rx="8" fill="#FFFFFF"/>
+              <text x="213" y="160" text-anchor="middle" fill="#B45309" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="11">MINYAK</text>
+              <!-- Keranjang Telur & Sayur -->
+              <path d="M254 166H334L324 220H264L254 166Z" fill="#459E63"/>
+              <ellipse cx="278" cy="160" rx="14" ry="18" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+              <ellipse cx="306" cy="158" rx="14" ry="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+              <circle cx="292" cy="144" r="16" fill="#4CAF50"/>
+              <!-- Badge Hemat -->
+              <rect x="44" y="46" width="106" height="32" rx="16" fill="#459E63"/>
+              <text x="97" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11">STOK BARU 100%</text>
+            </svg>
+          </div>
+
+          <div class="hero-controls" id="heroDots"></div>
+          <div class="hero-arrows">
+            <button type="button" class="hero-arrow-btn" id="heroPrevBtn" aria-label="Slide sebelumnya">
+              <i data-lucide="chevron-left" style="width:17px;height:17px"></i>
+            </button>
+            <button type="button" class="hero-arrow-btn" id="heroNextBtn" aria-label="Slide berikutnya">
+              <i data-lucide="chevron-right" style="width:17px;height:17px"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Promo Hemat Hari Ini (Top Saver Today) -->
+    <section class="section-block" id="promoSection">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">Promo Hemat Hari Ini</h2>
+            <div class="countdown-box tabular" aria-label="Hitung mundur promo">
+              <span class="countdown-label">Berakhir dalam</span>
+              <span class="countdown-pill" id="cdHours">07</span>
+              <span class="countdown-sep">:</span>
+              <span class="countdown-pill" id="cdMinutes">59</span>
+              <span class="countdown-sep">:</span>
+              <span class="countdown-pill" id="cdSeconds">59</span>
+            </div>
+          </div>
+          <button type="button" class="link-view-all" id="btnViewAllPromo">
+            <span>Lihat Semua</span>
+            <i data-lucide="arrow-right" style="width:16px;height:16px"></i>
+          </button>
+        </div>
+
+        <div class="promo-grid" id="promoGrid"></div>
+      </div>
+    </section>
+
+    <!-- 5. Banner Promo Tengah -->
+    <section class="section-block" style="padding-top:8px;padding-bottom:16px;">
+      <div class="container">
+        <div class="mid-banner">
+          <div>
+            <div class="mid-banner-tag" id="midBannerTag">PERLENGKAPAN RUMAH TANGGA</div>
+            <div class="mid-banner-title" id="midBannerSubtitle">Sabun, Deterjen & Kebersihan Diskon s/d 30%</div>
+          </div>
+          <button type="button" class="btn-primary" id="btnMidBannerPromo">
+            <span>CEK PROMO</span>
+            <i data-lucide="tag" style="width:16px;height:16px"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 4 Keunggulan Toko (Value Propositions) -->
+    <section class="section-block" style="padding-top:16px;padding-bottom:16px;">
+      <div class="container">
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="zap"></i></div>
+            <div>
+              <div class="feature-title">Antar Cepat</div>
+              <div class="feature-desc">Sampai depan rumah di hari yang sama</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="message-circle-heart"></i></div>
+            <div>
+              <div class="feature-title">Layanan Ramah</div>
+              <div class="feature-desc">Order mudah via Website & WhatsApp</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="shield-check"></i></div>
+            <div>
+              <div class="feature-title">Produk Terjamin</div>
+              <div class="feature-desc">Stok baru, bersih & 100% original</div>
+            </div>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon"><i data-lucide="badge-percent"></i></div>
+            <div>
+              <div class="feature-title">Harga Bersahabat</div>
+              <div class="feature-desc">Tersedia pembelian eceran & grosir</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 3 Kartu Kategori Unggulan (Pastel Cards) -->
+    <section class="section-block" style="padding-top:16px;padding-bottom:16px;">
+      <div class="container">
+        <div class="pastel-grid">
+          <div class="pastel-card pastel-yellow" data-filter-group="beras">
+            <div>
+              <span class="pastel-tag">Harga Hemat</span>
+              <h3 class="pastel-title">Beras & Biji-bijian</h3>
+              <span class="pastel-cta">Belanja Sekarang <i data-lucide="arrow-right" style="width:14px;height:14px"></i></span>
+            </div>
+            <div class="pastel-icon-box">
+              <i data-lucide="wheat" style="width:30px;height:30px"></i>
+            </div>
+          </div>
+
+          <div class="pastel-card pastel-green" data-filter-group="bumbu">
+            <div>
+              <span class="pastel-tag">Segar Setiap Hari</span>
+              <h3 class="pastel-title">Bumbu & Bahan Masak</h3>
+              <span class="pastel-cta">Belanja Sekarang <i data-lucide="arrow-right" style="width:14px;height:14px"></i></span>
+            </div>
+            <div class="pastel-icon-box">
+              <i data-lucide="flame" style="width:30px;height:30px"></i>
+            </div>
+          </div>
+
+          <div class="pastel-card pastel-blue" data-filter-group="jajanan">
+            <div>
+              <span class="pastel-tag">Diskon 15%</span>
+              <h3 class="pastel-title">Jajanan & Minuman</h3>
+              <span class="pastel-cta">Belanja Sekarang <i data-lucide="arrow-right" style="width:14px;height:14px"></i></span>
+            </div>
+            <div class="pastel-icon-box">
+              <i data-lucide="cup-soda" style="width:30px;height:30px"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Jelajahi Kategori (2 rows x 6 columns) -->
+    <section class="section-block" id="categoriesSection">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Jelajahi Kategori</h2>
+          <button type="button" class="link-view-all" id="btnResetCategory">
+            <span>Tampilkan Semua Produk</span>
+          </button>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- 9. Katalog Produk Lengkap -->
+    <section class="section-block" id="catalogSection" style="padding-top:8px;">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-group">
+            <h2 class="section-title">Katalog Produk DwiJaya</h2>
+            <span id="catalogCountLabel" style="font-size:0.875rem;color:var(--text-muted);font-weight:600;"></span>
+          </div>
+
+          <div class="catalog-toolbar" style="margin-bottom:0;">
+            <div class="filter-status" id="filterStatus"></div>
+            <select id="sortSelect" class="sort-select" aria-label="Urutkan produk">
+              <option value="default">Urutkan: Rekomendasi</option>
+              <option value="promo">Promo Terbesar</option>
+              <option value="price-asc">Harga: Terendah ke Tertinggi</option>
+              <option value="price-desc">Harga: Tertinggi ke Terendah</option>
+              <option value="name-asc">Nama: A – Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- 10. Bar Info Promo / Langganan -->
+    <section class="newsletter-bar">
+      <div class="container newsletter-inner">
+        <div class="newsletter-text">
+          <h3>Dapatkan Info Promo Sembako Mingguan</h3>
+          <p>Masukkan nomor WhatsApp atau email Anda untuk menerima daftar harga hemat terbaru dari DwiJaya.</p>
+        </div>
+        <form class="newsletter-form" id="promoSubscribeForm">
+          <input type="text" id="promoContactInput" placeholder="Contoh: 081234567890 atau email@anda.com" required />
+          <button type="submit" class="btn-primary">DAFTAR INFO PROMO</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 11. Footer 5 Kolom -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Bahan Pokok</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-cat="Beras & Tepung">Beras & Tepung</button></li>
+            <li><button type="button" data-footer-cat="Minyak & Mentega">Minyak & Mentega</button></li>
+            <li><button type="button" data-footer-cat="Gula, Kopi & Teh">Gula, Kopi & Teh</button></li>
+            <li><button type="button" data-footer-cat="Telur & Susu">Telur & Susu</button></li>
+            <li><button type="button" data-footer-cat="Gas LPG & Air Galon">Gas LPG & Air Galon</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kebutuhan Dapur</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-cat="Bumbu Dapur & Kecap">Bumbu Dapur & Kecap</button></li>
+            <li><button type="button" data-footer-cat="Mie & Makanan Instan">Mie & Makanan Instan</button></li>
+            <li><button type="button" data-footer-cat="Minuman Kemasan">Minuman Kemasan</button></li>
+            <li><button type="button" data-footer-cat="Snack & Biskuit">Snack & Biskuit</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kebersihan Rumah</h4>
+          <ul class="footer-links">
+            <li><button type="button" data-footer-cat="Sabun & Deterjen">Sabun & Deterjen</button></li>
+            <li><button type="button" data-footer-cat="Perawatan Tubuh">Perawatan Tubuh</button></li>
+            <li><button type="button" data-footer-cat="Kebutuhan Bayi">Kebutuhan Bayi</button></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tentang DwiJaya</h4>
+          <ul class="footer-links">
+            <li><a href="#heroSection">Profil Toko Sembako</a></li>
+            <li><a href="#promoSection">Promo Hemat Hari Ini</a></li>
+            <li><a href="#catalogSection">Katalog Eceran & Grosir</a></li>
+            <li><a href="admin.html">Login Admin Toko</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Layanan Pelanggan</h4>
+          <ul class="footer-links">
+            <li><a href="https://wa.me/6281332041231" target="_blank" rel="noopener" id="footerWaLink">Chat WhatsApp Admin</a></li>
+            <li><span style="font-size:0.85rem;color:var(--text-secondary);">Metode: COD / Transfer / QRIS</span></li>
+            <li><span style="font-size:0.85rem;color:var(--text-secondary);" id="footerHours">07.00 – 21.00 WIB</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <a href="index.html" class="brand-logo" style="font-size:1.2rem;">
+            <div class="brand-icon" style="width:30px;height:30px;">
+              <i data-lucide="shopping-basket" style="width:16px;height:16px;"></i>
+            </div>
+            <div>Dwi<span>Jaya</span></div>
+          </a>
+          <span id="footerAddress">• Jl. Raya Pasar Lama No. 45, Kec. Sukamaju</span>
+        </div>
+        <div>© 2026 Toko Sembako DwiJaya. Hak Cipta Dilindungi.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer & Backdrop -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Keranjang Belanja">
+    <div class="drawer-header">
+      <h3>
+        <i data-lucide="shopping-bag" style="width:20px;height:20px;color:var(--primary)"></i>
+        Keranjang Belanja
+      </h3>
+      <button type="button" class="btn-close-drawer" id="closeCartBtn" aria-label="Tutup keranjang">
+        <i data-lucide="x" style="width:18px;height:18px"></i>
+      </button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="cartItemsContainer"></div>
+
+      <form class="checkout-form" id="checkoutForm">
+        <h4>Data Pengiriman & Pembayaran</h4>
+        <div class="form-group">
+          <label for="custName">Nama Pemesan *</label>
+          <input type="text" id="custName" placeholder="Contoh: Ibu Siti / Pak Budi" required />
+        </div>
+        <div class="form-group">
+          <label for="custAddress">Alamat Lengkap Pengiriman *</label>
+          <textarea id="custAddress" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW, patokan..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="custPayment">Metode Pembayaran</label>
+          <select id="custPayment">
+            <option value="COD (Bayar di Tempat)">COD (Bayar di Tempat)</option>
+            <option value="Transfer Bank">Transfer Bank</option>
+            <option value="QRIS">QRIS</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="custNotes">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="custNotes" placeholder="Contoh: Antar sore jam 4, sekalian tukar galon" />
+        </div>
+      </form>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Total Belanja (<span id="drawerItemCount">0</span> item)</span>
+        <strong class="tabular" id="drawerSubtotal">Rp 0</strong>
+      </div>
+      <button type="button" class="btn-wa-checkout" id="btnWhatsappCheckout">
+        <i data-lucide="send" style="width:18px;height:18px"></i>
+        <span>Pesan via WhatsApp</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

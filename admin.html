@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel Admin — Toko Sembako DwiJaya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { background-color: var(--bg-gray); }
+    .admin-pin-screen {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .pin-card {
+      width: 100%;
+      max-width: 400px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+    .pin-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .admin-topbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .admin-topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-cream);
+      color: var(--text-secondary);
+    }
+    .status-pill.connected {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      margin: 22px 0 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.875rem;
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .panel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      margin-bottom: 20px;
+    }
+    .panel-card h2 {
+      font-size: 1.125rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .form-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    table.admin-table th, table.admin-table td {
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    table.admin-table th {
+      background: var(--bg-gray);
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    .btn-sm {
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+    .btn-sm:hover { background: var(--bg-gray); }
+    .btn-sm.danger { color: var(--coral); border-color: #FECACA; }
+    .btn-sm.danger:hover { background: var(--coral-soft); }
+    .btn-sm.success { color: var(--primary-dark); border-color: #BBF7D0; background: var(--primary-soft); }
+    .hidden { display: none !important; }
+    @media (max-width: 768px) {
+      .form-grid-2, .form-grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Layar Login PIN Admin -->
+  <div class="admin-pin-screen" id="pinScreen">
+    <div class="pin-card">
+      <div class="pin-icon">
+        <i data-lucide="lock"></i>
+      </div>
+      <h1 style="font-size:1.35rem;font-weight:800;margin-bottom:6px;">Admin Toko DwiJaya</h1>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:20px;">
+        Masukkan PIN keamanan untuk mengelola katalog produk & sinkronisasi GitHub Pages.
+      </p>
+      <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input
+          type="password"
+          id="pinInput"
+          placeholder="Masukkan PIN (Default: 123456)"
+          style="height:44px;text-align:center;font-weight:700;letter-spacing:0.2em;border:1px solid var(--border);border-radius:var(--radius-sm);"
+          required
+        />
+        <button type="submit" class="btn-primary" style="width:100%;">MASUK PANEL ADMIN</button>
+      </form>
+      <div style="margin-top:16px;">
+        <a href="index.html" style="font-size:0.8125rem;color:var(--primary);font-weight:600;">← Kembali ke Halaman Toko</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Admin Utama -->
+  <div id="adminDashboard" class="hidden">
+    <header class="admin-topbar">
+      <div class="container admin-topbar-inner">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <a href="index.html" class="brand-logo" style="font-size:1.25rem;">
+            <div class="brand-icon" style="width:32px;height:32px;">
+              <i data-lucide="shopping-basket" style="width:18px;height:18px;"></i>
+            </div>
+            <div>Dwi<span>Jaya</span> Admin</div>
+          </a>
+          <span class="status-pill" id="githubStatusPill">Belum Terhubung ke GitHub API</span>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <a href="index.html" class="btn-sm">
+            <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+            <span>Lihat Toko</span>
+          </a>
+          <button type="button" class="btn-sm" id="btnLockAdmin">
+            <i data-lucide="log-out" style="width:14px;height:14px;"></i>
+            <span>Kunci</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container" style="padding-bottom:48px;">
+      <!-- Navigasi Tab -->
+      <div class="admin-tabs">
+        <button type="button" class="tab-btn active" data-tab="tabProducts">
+          <i data-lucide="package" style="width:16px;height:16px;"></i>
+          <span>Kelola Produk</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tabStoreSettings">
+          <i data-lucide="store" style="width:16px;height:16px;"></i>
+          <span>Pengaturan Toko & Promo</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="tabGithubConfig">
+          <i data-lucide="github" style="width:16px;height:16px;"></i>
+          <span>Konfigurasi GitHub API & Backup</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: KELOLA PRODUK -->
+      <section id="tabProducts">
+        <div class="panel-card">
+          <h2 id="productFormTitle">Tambah Produk Baru</h2>
+          <form id="productForm" style="display:flex;flex-direction:column;gap:14px;">
+            <input type="hidden" id="prodId" />
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="prodName">Nama Produk Sembako *</label>
+                <input type="text" id="prodName" placeholder="Contoh: Beras Pandan Wangi 5kg" required />
+              </div>
+              <div class="form-group">
+                <label for="prodCategory">Kategori *</label>
+                <select id="prodCategory" required></select>
+              </div>
+              <div class="form-group">
+                <label for="prodUnit">Satuan / Kemasan *</label>
+                <input type="text" id="prodUnit" placeholder="Contoh: Karung 5kg / Pouch 2L" required />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="prodPrice">Harga Jual / Promo (Rp) *</label>
+                <input type="number" id="prodPrice" min="100" step="100" placeholder="Contoh: 34500" required />
+              </div>
+              <div class="form-group">
+                <label for="prodOriginalPrice">Harga Coret / Normal (Opsional)</label>
+                <input type="number" id="prodOriginalPrice" min="0" step="100" placeholder="Isi jika sedang diskon, misal: 38000" />
+              </div>
+              <div class="form-group">
+                <label for="prodStock">Status Stok *</label>
+                <select id="prodStock">
+                  <option value="tersedia">Tersedia</option>
+                  <option value="habis">Habis</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="prodImage">URL Gambar Produk</label>
+                <input type="url" id="prodImage" placeholder="https://placehold.co/320x320/F4F5F0/2E7D32?text=Nama+Produk" />
+              </div>
+              <div class="form-group" style="justify-content:flex-end;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:10px 0;">
+                  <input type="checkbox" id="prodTopSaver" style="width:16px;height:16px;" />
+                  <span>Tampilkan di section "Promo Hemat Hari Ini"</span>
+                </label>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary" id="btnSaveProduct">
+                <i data-lucide="save" style="width:16px;height:16px;"></i>
+                <span>Simpan Produk</span>
+              </button>
+              <button type="button" class="btn-sm hidden" id="btnCancelEdit" style="padding:10px 16px;">Batal Edit</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;">
+            <h2 style="margin-bottom:0;">Daftar Produk (<span id="adminProductCount">0</span>)</h2>
+            <input
+              type="text"
+              id="adminSearchProduct"
+              placeholder="Cari produk di tabel..."
+              style="height:38px;padding:0 12px;border:1px solid var(--border);border-radius:var(--radius-sm);min-width:240px;"
+            />
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Produk</th>
+                  <th>Kategori</th>
+                  <th>Harga</th>
+                  <th>Stok</th>
+                  <th>Promo</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: PENGATURAN TOKO & PROMO -->
+      <section id="tabStoreSettings" class="hidden">
+        <div class="panel-card">
+          <h2>Informasi Toko, WhatsApp & Banner Promo</h2>
+          <form id="storeSettingsForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="setStoreName">Nama Toko</label>
+                <input type="text" id="setStoreName" required />
+              </div>
+              <div class="form-group">
+                <label for="setWhatsapp">Nomor WhatsApp Order (Format 628...)</label>
+                <input type="text" id="setWhatsapp" placeholder="6281332041231" required />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="setWhatsappDisplay">Tampilan Nomor WA di Header</label>
+                <input type="text" id="setWhatsappDisplay" placeholder="+62 813-3204-1231" />
+              </div>
+              <div class="form-group">
+                <label for="setHours">Jam Operasional</label>
+                <input type="text" id="setHours" placeholder="Buka Setiap Hari 07.00 – 21.00 WIB" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label for="setDeliveryInfo">Info Area Pengantaran (Top Bar)</label>
+                <input type="text" id="setDeliveryInfo" />
+              </div>
+              <div class="form-group">
+                <label for="setAddress">Alamat Lengkap Toko</label>
+                <input type="text" id="setAddress" />
+              </div>
+            </div>
+
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="setMidBannerTitle">Judul Banner Promo Tengah</label>
+                <input type="text" id="setMidBannerTitle" />
+              </div>
+              <div class="form-group">
+                <label for="setMidBannerSub">Subjudul Banner Promo Tengah</label>
+                <input type="text" id="setMidBannerSub" />
+              </div>
+              <div class="form-group">
+                <label for="setCountdownHours">Durasi Countdown Promo (Jam)</label>
+                <input type="number" id="setCountdownHours" min="1" max="72" value="8" />
+              </div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-primary">
+                <i data-lucide="save" style="width:16px;height:16px;"></i>
+                <span>Simpan Pengaturan Toko</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 3: KONFIGURASI GITHUB API & BACKUP -->
+      <section id="tabGithubConfig" class="hidden">
+        <div class="panel-card">
+          <h2>Kredensial GitHub Contents API (CRUD Langsung ke GitHub Pages)</h2>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:16px;">
+            Kredensial disimpan <strong>hanya di <code>localStorage</code> browser Anda</strong> dan tidak pernah dikirim ke server mana pun selain <code>api.github.com</code>.
+          </p>
+
+          <form id="githubConfigForm" style="display:flex;flex-direction:column;gap:14px;">
+            <div class="form-grid-3">
+              <div class="form-group">
+                <label for="ghOwner">Username GitHub (Owner) *</label>
+                <input type="text" id="ghOwner" placeholder="Contoh: username-anda" required />
+              </div>
+              <div class="form-group">
+                <label for="ghRepo">Nama Repository *</label>
+                <input type="text" id="ghRepo" placeholder="Contoh: dwijaya-sembako" required />
+              </div>
+              <div class="form-group">
+                <label for="ghBranch">Branch *</label>
+                <input type="text" id="ghBranch" value="main" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ghToken">GitHub Fine-Grained Personal Access Token (PAT) *</label>
+              <input type="password" id="ghToken" placeholder="github_pat_..." required />
+              <small style="color:var(--text-muted);font-size:0.78rem;">
+                Izin PAT yang dibutuhkan: <strong>Repository access</strong> (pilih repo toko ini) → <strong>Permissions → Contents: Read and write</strong>.
+              </small>
+            </div>
+
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="submit" class="btn-primary">
+                <i data-lucide="plug" style="width:16px;height:16px;"></i>
+                <span>Simpan & Muat Data dari GitHub</span>
+              </button>
+              <button type="button" class="btn-sm" id="btnClearGithubConfig" style="padding:10px 14px;">Hapus Kredensial dari Browser</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel-card">
+          <h2>Cadangan Offline (Export / Import JSON) & Ubah PIN</h2>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px;">
+            <button type="button" class="btn-sm success" id="btnExportJson" style="padding:10px 16px;">
+              <i data-lucide="download" style="width:15px;height:15px;"></i>
+              <span>Export products.json</span>
+            </button>
+
+            <label class="btn-sm" style="padding:10px 16px;cursor:pointer;">
+              <i data-lucide="upload" style="width:15px;height:15px;"></i>
+              <span>Import products.json</span>
+              <input type="file" id="inputImportJson" accept=".json,application/json" style="display:none;" />
+            </label>
+
+            <button type="button" class="btn-primary" id="btnForcePushGithub" style="padding:10px 16px;">
+              <i data-lucide="cloud-upload" style="width:15px;height:15px;"></i>
+              <span>Push Perubahan ke GitHub Sekarang</span>
+            </button>
+          </div>
+
+          <form id="changePinForm" style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border);">
+            <div class="form-group">
+              <label for="newPinInput">Ubah PIN Login Admin</label>
+              <input type="password" id="newPinInput" minlength="4" placeholder="PIN baru (min. 4 karakter)" required />
+            </div>
+            <button type="submit" class="btn-sm" style="height:40px;padding:0 16px;">Simpan PIN Baru</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>
